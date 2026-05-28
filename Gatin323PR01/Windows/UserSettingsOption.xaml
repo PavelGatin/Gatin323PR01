@@ -1,0 +1,64 @@
+﻿<Window x:Class="Gatin323PR01.Windows.UserSettingsOption"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Gatin323PR01.Windows"
+        mc:Ignorable="d"
+        Title="Настройка пользователя" Height="160" Width="400">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="100"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        <Button x:Name="DeleteAccount"
+                Content="Удалить пользователя"
+                Margin="1"
+                Grid.Row="3"
+                Grid.ColumnSpan="2" Click="DeleteAccount_Click"/>
+        <Button x:Name="AcceptNewPassword"
+                Content="Применить изменение пароля"
+                Margin="1"
+                Grid.Row="1"
+                Grid.ColumnSpan="2" Click="AcceptNewPassword_Click"/>
+        <TextBox x:Name="NewPassword"
+                 Grid.Column="1"
+                 Grid.Row="0"
+                 TextWrapping="Wrap" 
+                 Text=""
+                 VerticalContentAlignment="Center" TextChanged="NewPassword_TextChanged"/>
+        <Label Content="Пароль" 
+               VerticalContentAlignment="Center"
+               HorizontalContentAlignment="Right"
+               Grid.Column="0"
+               Grid.Row="0"/>
+        <Label Content="Роль" 
+               VerticalContentAlignment="Center"
+               HorizontalContentAlignment="Right"
+               Grid.Column="0"
+               Grid.Row="2"/>
+        <ComboBox x:Name="RoleComboBox" 
+                  Grid.Column="1" 
+                  Grid.Row="2" 
+                  DisplayMemberPath="name"
+                  SelectedValuePath="id"
+                  SelectionChanged="ComboBox_SelectionChanged"/>
+        <TextBlock x:Name="PasswordShadow"
+                   TextWrapping="Wrap" 
+                   Text="Введите новый пароль..." 
+                   VerticalAlignment="Center"
+                   Margin="2"
+                   Grid.Column="1"
+                   IsHitTestVisible="False"
+                   Foreground="Gray"/>          
+
+
+    </Grid>
+</Window>

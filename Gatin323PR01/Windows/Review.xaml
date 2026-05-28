@@ -1,0 +1,17 @@
+﻿<Window x:Class="Gatin323PR01.Review"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Gatin323PR01"
+        mc:Ignorable="d"
+        Title="Отзыв" Height="250" Width="400"
+        ResizeMode="NoResize">
+    <Grid>
+        <TextBox x:Name="BodyText" HorizontalAlignment="Center" Margin="0,33,0,0" TextWrapping="Wrap" Text="" VerticalAlignment="Top" Width="380" Height="191"/>
+        <Button Content="Отправить" HorizontalAlignment="Left" Margin="302,10,0,0" VerticalAlignment="Top" Height="18" Width="88" Click="Button_Click"/>
+        <Slider x:Name="RatingSlider" Value="0" Minimum="0" Maximum="5" TickFrequency="1" IsSnapToTickEnabled="True" HorizontalAlignment="Left" Margin="40,10,0,0" VerticalAlignment="Top" Width="257" ValueChanged="RatingSlider_ValueChanged"/>
+        <Image x:Name="RatingImage" Margin="16,10,366,206" Source="/Icons/Star/starNo.png" Stretch="Fill"/>
+
+    </Grid>
+</Window>

@@ -1,0 +1,712 @@
+﻿<Page x:Class="Gatin323PR01.Pages.catalog"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:Gatin323PR01.Pages"
+      mc:Ignorable="d" 
+      d:DesignHeight="720" d:DesignWidth="1280"
+      Title="catalog"
+      Loaded="Page_Loaded">
+
+    <Grid>
+        <TabControl Grid.Column="1" TabStripPlacement="Left">
+            <TabItem x:Name="Part_Catalog">
+                <!-- Каталог книг -->
+                <TabItem.Header>
+                    <StackPanel Orientation="Horizontal">
+                        <Image Source="/Icons/book.png" Width="32" Height="32" Margin="0,0,5,0"/>
+                    </StackPanel>
+                </TabItem.Header>
+
+                <Grid Background="#FFE5E5E5">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="30"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="30"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="30"/>
+                        <ColumnDefinition Width="30"/>
+                        <ColumnDefinition Width="30"/>
+                        <ColumnDefinition Width="150"/>
+                    </Grid.ColumnDefinitions>
+
+                    <ListBox Grid.ColumnSpan="6" Grid.Row="1" x:Name="Catalog_BooksList"
+                             SelectionChanged="BooksList_SelectionChanged"
+                             BorderThickness="0"
+                             ScrollViewer.VerticalScrollBarVisibility="Auto"
+                             ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                             HorizontalContentAlignment="Stretch">
+                        <ListBox.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <WrapPanel Orientation="Horizontal"/>
+                            </ItemsPanelTemplate>
+                        </ListBox.ItemsPanel>
+                        <ListBox.ItemTemplate>
+                            <DataTemplate>
+                                <Border Width="160" Height="200" Margin="10" BorderBrush="Gray" BorderThickness="1">
+                                    <StackPanel>
+                                        <Image Width="140" Height="140" Margin="5" Stretch="UniformToFill" Source="\book.png" />
+                                        <TextBlock Text="{Binding Name}" TextAlignment="Center" TextWrapping="Wrap" Margin="10"/>
+                                    </StackPanel>
+                                </Border>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+
+                    <Button Grid.Column="2" x:Name="Catalog_FilterName_Button" Click="Catalog_FilterName_Button_Click">
+                        <Image x:Name="Catalog_FilterName_View" Source="/Icons/Star/sortAZ.png"></Image>
+                    </Button>
+                    <TextBox x:Name="Catalog_SearchText" Grid.Column="1" TextWrapping="NoWrap" Text="" VerticalContentAlignment="Center" Height="30" />
+                    <Button Grid.Column="0" x:Name="Catalog_Search_Button" Click="Catalog_Search_Button_Click">
+                        <Image Source="/Icons/search.png"></Image>
+                    </Button>
+                    <Image x:Name="Catalog_FilterRating" Grid.Column="3" Source="/Icons/Star/starNo.png" Margin="1"/>
+                    <Button Grid.Column="4" x:Name="Catalog_FilterRating_Button" Click="Catalog_FilterRating_Button_Click">
+                        <Image x:Name="Catalog_FilterRating_View" Source="/Icons/Star/sortUp.png"></Image>
+                    </Button>
+                    <ComboBox Name="Catalog_Genre" DisplayMemberPath="name" SelectedValuePath="id"  Grid.Column="5" Height="30" SelectionChanged="Catalog_Genre_SelectionChanged"/>
+                </Grid>
+            </TabItem>
+
+            <TabItem x:Name="Part_ReadingList">
+                <!-- Список книг -->
+                <TabItem.Header>
+                    <StackPanel Orientation="Horizontal">
+                        <Image Source="/Icons/library.png" Width="32" Height="32" Margin="0,0,5,0"/>
+                    </StackPanel>
+                </TabItem.Header>
+
+                <Grid Background="#FFE5E5E5">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="30"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="30"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="30"/>
+                        <ColumnDefinition Width="30"/>
+                        <ColumnDefinition Width="30"/>
+                        <ColumnDefinition Width="150"/>
+                    </Grid.ColumnDefinitions>
+
+                    <Button Grid.Column="2" x:Name="ReadingList_FilterName_Button" Click="ReadingList_FilterName_Button_Click">
+                        <Image x:Name="ReadingList_FilterName_View" Source="/Icons/Star/sortAZ.png"></Image>
+                    </Button>
+                    <TextBox x:Name="ReadingList_SearchText" Grid.Column="1" TextWrapping="NoWrap" Text="" VerticalContentAlignment="Center" Height="30" />
+                    <Button Grid.Column="0" x:Name="ReadingList_Search_Button" Click="ReadingList_Search_Button_Click">
+                        <Image Source="/Icons/search.png"></Image>
+                    </Button>
+                    <Image x:Name="ReadingList_FilterRating" Grid.Column="3" Source="/Icons/Star/starNo.png" Margin="1"/>
+                    <Button Grid.Column="4" x:Name="ReadingList_FilterRating_Button" Click="ReadingList_FilterRating_Button_Click">
+                        <Image x:Name="ReadingList_FilterRating_View" Source="/Icons/Star/sortUp.png"></Image>
+                    </Button>
+                    <ComboBox Name="ReadingList_Genre" DisplayMemberPath="name" SelectedValuePath="id" Grid.Column="5" Height="30" SelectionChanged="ReadingList_Genre_SelectionChanged"/>
+
+                    <TabControl Grid.Row="1" Grid.ColumnSpan="6">
+
+                        <TabItem Header="Заброшено">
+                            <ListBox Grid.ColumnSpan="6" Grid.Row="1" x:Name="ReadingList_BooksList_Abandoned"
+                             SelectionChanged="BooksList_SelectionChanged"
+                             BorderThickness="0"
+                             ScrollViewer.VerticalScrollBarVisibility="Auto"
+                             ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                             HorizontalContentAlignment="Stretch">
+                                <ListBox.ItemsPanel>
+                                    <ItemsPanelTemplate>
+                                        <WrapPanel Orientation="Horizontal"/>
+                                    </ItemsPanelTemplate>
+                                </ListBox.ItemsPanel>
+                                <ListBox.ItemTemplate>
+                                    <DataTemplate>
+                                        <Border Width="160" Height="200" Margin="10" BorderBrush="Gray" BorderThickness="1">
+                                            <StackPanel>
+                                                <Image Width="140" Height="140" Margin="5" Stretch="UniformToFill" Source="\book.png" />
+                                                <TextBlock Text="{Binding Name}" TextAlignment="Center" TextWrapping="Wrap" Margin="10"/>
+                                            </StackPanel>
+                                        </Border>
+                                    </DataTemplate>
+                                </ListBox.ItemTemplate>
+                            </ListBox>
+                        </TabItem>
+
+                        <TabItem Header="В планах">
+                            <ListBox Grid.ColumnSpan="6" Grid.Row="1" x:Name="ReadingList_BooksList_Planned"
+                             SelectionChanged="BooksList_SelectionChanged"
+                             BorderThickness="0"
+                             ScrollViewer.VerticalScrollBarVisibility="Auto"
+                             ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                             HorizontalContentAlignment="Stretch">
+                                <ListBox.ItemsPanel>
+                                    <ItemsPanelTemplate>
+                                        <WrapPanel Orientation="Horizontal"/>
+                                    </ItemsPanelTemplate>
+                                </ListBox.ItemsPanel>
+                                <ListBox.ItemTemplate>
+                                    <DataTemplate>
+                                        <Border Width="160" Height="200" Margin="10" BorderBrush="Gray" BorderThickness="1">
+                                            <StackPanel>
+                                                <Image Width="140" Height="140" Margin="5" Stretch="UniformToFill" Source="\book.png" />
+                                                <TextBlock Text="{Binding Name}" TextAlignment="Center" TextWrapping="Wrap" Margin="10"/>
+                                            </StackPanel>
+                                        </Border>
+                                    </DataTemplate>
+                                </ListBox.ItemTemplate>
+                            </ListBox>
+                        </TabItem>
+
+                        <TabItem Header="Читаю">
+                            <ListBox Grid.ColumnSpan="6" Grid.Row="1" x:Name="ReadingList_BooksList_Reading"
+                             SelectionChanged="BooksList_SelectionChanged"
+                             BorderThickness="0"
+                             ScrollViewer.VerticalScrollBarVisibility="Auto"
+                             ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                             HorizontalContentAlignment="Stretch">
+                                <ListBox.ItemsPanel>
+                                    <ItemsPanelTemplate>
+                                        <WrapPanel Orientation="Horizontal"/>
+                                    </ItemsPanelTemplate>
+                                </ListBox.ItemsPanel>
+                                <ListBox.ItemTemplate>
+                                    <DataTemplate>
+                                        <Border Width="160" Height="200" Margin="10" BorderBrush="Gray" BorderThickness="1">
+                                            <StackPanel>
+                                                <Image Width="140" Height="140" Margin="5" Stretch="UniformToFill" Source="\book.png" />
+                                                <TextBlock Text="{Binding Name}" TextAlignment="Center" TextWrapping="Wrap" Margin="10"/>
+                                            </StackPanel>
+                                        </Border>
+                                    </DataTemplate>
+                                </ListBox.ItemTemplate>
+                            </ListBox>
+                        </TabItem>
+
+                        <TabItem Header="Прочитано">
+                            <ListBox Grid.ColumnSpan="6" Grid.Row="1" x:Name="ReadingList_BooksList_WillRead"
+                             SelectionChanged="BooksList_SelectionChanged"
+                             BorderThickness="0"
+                             ScrollViewer.VerticalScrollBarVisibility="Auto"
+                             ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                             HorizontalContentAlignment="Stretch">
+                                <ListBox.ItemsPanel>
+                                    <ItemsPanelTemplate>
+                                        <WrapPanel Orientation="Horizontal"/>
+                                    </ItemsPanelTemplate>
+                                </ListBox.ItemsPanel>
+                                <ListBox.ItemTemplate>
+                                    <DataTemplate>
+                                        <Border Width="160" Height="200" Margin="10" BorderBrush="Gray" BorderThickness="1">
+                                            <StackPanel>
+                                                <Image Width="140" Height="140" Margin="5" Stretch="UniformToFill" Source="\book.png" />
+                                                <TextBlock Text="{Binding Name}" TextAlignment="Center" TextWrapping="Wrap" Margin="10"/>
+                                            </StackPanel>
+                                        </Border>
+                                    </DataTemplate>
+                                </ListBox.ItemTemplate>
+                            </ListBox>
+                        </TabItem>
+                    </TabControl>
+                </Grid>
+            </TabItem>
+
+            <TabItem x:Name="Part_Admin">
+                <!-- Администрирование -->
+                <TabItem.Header>
+                    <StackPanel Orientation="Horizontal">
+                        <Image Source="/Icons/admin.png" Width="32" Height="32" Margin="0,0,5,0"/>
+                    </StackPanel>
+                </TabItem.Header>
+                <Grid Background="#FFE5E5E5">
+                    <TabControl>
+                        <TabItem Header="Жалобы">
+                            <Grid>
+                                <TabControl>
+                                    <TabItem Header="Книги">
+                                        <Grid>
+                                            <DataGrid x:Name="DG_Complaint_Books" Margin="10" AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False" FrozenColumnCount="1">
+                                                <DataGrid.Columns>
+                                                    <DataGridTemplateColumn Header="Заявка" Width="*">
+                                                        <DataGridTemplateColumn.CellTemplate>
+                                                            <DataTemplate>
+                                                                <StackPanel Orientation="Vertical" Margin="5,2">
+                                                                    <TextBlock Text="{Binding Complaint_Books_NameSet}" FontSize="14" FontWeight="Bold" />
+                                                                    <TextBlock Text="{Binding Complaint_Books_Reason}" FontSize="10" Foreground="Gray" Margin="0,2,0,0" />
+                                                                    <TextBlock Text="{Binding Complaint_Books_Description}" FontSize="10" Foreground="Gray" Margin="0,2,0,0" />
+                                                                </StackPanel>
+                                                            </DataTemplate>
+                                                        </DataGridTemplateColumn.CellTemplate>
+                                                    </DataGridTemplateColumn>
+                                                    <DataGridTemplateColumn Header="Действия" Width="160">
+                                                        <DataGridTemplateColumn.CellTemplate>
+                                                            <DataTemplate>
+                                                                <StackPanel Orientation="Horizontal">
+                                                                    <Button Content="Принять" Width="80" Click="Complaint_Books_Accept"/>
+                                                                    <Button Content="Отказать" Width="80" Click="Complaint_Books_Refuse"/>
+                                                                </StackPanel>
+                                                            </DataTemplate>
+                                                        </DataGridTemplateColumn.CellTemplate>
+                                                    </DataGridTemplateColumn>
+                                                </DataGrid.Columns>
+                                            </DataGrid>
+                                        </Grid>
+                                    </TabItem>
+
+                                    <TabItem Header="Пользователи">
+                                        <Grid>
+                                            <DataGrid x:Name="DG_Complaint_Users" Margin="10" AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False" FrozenColumnCount="1">
+                                                <DataGrid.Columns>
+                                                    <DataGridTemplateColumn Header="Заявка" Width="*">
+                                                        <DataGridTemplateColumn.CellTemplate>
+                                                            <DataTemplate>
+                                                                <StackPanel Orientation="Vertical" Margin="5,2">
+                                                                    <TextBlock Text="{Binding Complaint_Users_NameSet}" FontSize="14" FontWeight="Bold" />
+                                                                    <TextBlock Text="{Binding Complaint_Users_Reason}" FontSize="10" Foreground="Gray" Margin="0,2,0,0" />
+                                                                    <TextBlock Text="{Binding Complaint_Users_Description}" FontSize="10" Foreground="Gray" Margin="0,2,0,0" />
+                                                                </StackPanel>
+                                                            </DataTemplate>
+                                                        </DataGridTemplateColumn.CellTemplate>
+                                                    </DataGridTemplateColumn>
+                                                    <DataGridTemplateColumn Header="Действия" Width="160">
+                                                        <DataGridTemplateColumn.CellTemplate>
+                                                            <DataTemplate>
+                                                                <StackPanel Orientation="Horizontal">
+                                                                    <Button Content="Принять" Width="80" Click="Complaint_Users_Accept"/>
+                                                                    <Button Content="Отказать" Width="80" Click="Complaint_Users_Refuse"/>
+                                                                </StackPanel>
+                                                            </DataTemplate>
+                                                        </DataGridTemplateColumn.CellTemplate>
+                                                    </DataGridTemplateColumn>
+                                                </DataGrid.Columns>
+                                            </DataGrid>
+                                        </Grid>
+                                    </TabItem>
+
+                                    <TabItem Header="Отзывы">
+                                        <Grid>
+                                            <DataGrid x:Name="DG_Complaint_Reviews" Margin="10" AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False" FrozenColumnCount="1">
+                                                <DataGrid.Columns>
+                                                    <DataGridTemplateColumn Header="Заявка" Width="*">
+                                                        <DataGridTemplateColumn.CellTemplate>
+                                                            <DataTemplate>
+                                                                <StackPanel Orientation="Vertical" Margin="5,2">
+                                                                    <TextBlock Text="{Binding Complaint_Reviews_NameSet}" FontSize="14" FontWeight="Bold" />
+                                                                    <TextBlock Text="{Binding Complaint_Reviews_Reason}" FontSize="10" Foreground="Gray" Margin="0,2,0,0" />
+                                                                    <TextBlock Text="{Binding Complaint_Reviews_Description}" FontSize="10" Foreground="Gray" Margin="0,2,0,0" />
+                                                                </StackPanel>
+                                                            </DataTemplate>
+                                                        </DataGridTemplateColumn.CellTemplate>
+                                                    </DataGridTemplateColumn>
+                                                    <DataGridTemplateColumn Header="Действия" Width="160">
+                                                        <DataGridTemplateColumn.CellTemplate>
+                                                            <DataTemplate>
+                                                                <StackPanel Orientation="Horizontal">
+                                                                    <Button Content="Принять" Width="80" Click="Complaint_Reviews_Accept"/>
+                                                                    <Button Content="Отказать" Width="80" Click="Complaint_Reviews_Refuse"/>
+                                                                </StackPanel>
+                                                            </DataTemplate>
+                                                        </DataGridTemplateColumn.CellTemplate>
+                                                    </DataGridTemplateColumn>
+                                                </DataGrid.Columns>
+                                            </DataGrid>
+                                        </Grid>
+                                    </TabItem>
+                                </TabControl>
+                            </Grid>
+                        </TabItem>
+
+                        <TabItem Header="Заморозки">
+                            <Grid>
+                                <TabControl>
+                                    <TabItem Header="Книги">
+                                        <Grid>
+                                            <DataGrid x:Name="DG_Frozen_Books" Margin="10" AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False" FrozenColumnCount="1">
+                                                <DataGrid.Columns>
+                                                    <DataGridTemplateColumn Header="Заявка" Width="*">
+                                                        <DataGridTemplateColumn.CellTemplate>
+                                                            <DataTemplate>
+                                                                <StackPanel Orientation="Vertical" Margin="5,2">
+                                                                    <TextBlock Text="{Binding Frozen_Books_NameSet}" FontSize="14" FontWeight="Bold" />
+                                                                    <TextBlock Text="{Binding Frozen_Books_Reason}" FontSize="10" Foreground="Gray" Margin="0,2,0,0" />
+                                                                    <TextBlock Text="{Binding Frozen_Books_Description}" FontSize="10" Foreground="Gray" Margin="0,2,0,0" />
+                                                                </StackPanel>
+                                                            </DataTemplate>
+                                                        </DataGridTemplateColumn.CellTemplate>
+                                                    </DataGridTemplateColumn>
+                                                    <DataGridTemplateColumn Header="Действия" Width="160">
+                                                        <DataGridTemplateColumn.CellTemplate>
+                                                            <DataTemplate>
+                                                                <StackPanel Orientation="Horizontal">
+                                                                    <Button Content="Разморозить" Width="80" Click="Frozen_Books_Unfreeze"/>
+                                                                </StackPanel>
+                                                            </DataTemplate>
+                                                        </DataGridTemplateColumn.CellTemplate>
+                                                    </DataGridTemplateColumn>
+                                                </DataGrid.Columns>
+                                            </DataGrid>
+                                        </Grid>
+                                    </TabItem>
+
+                                    <TabItem Header="Пользователи">
+                                        <Grid>
+                                            <DataGrid x:Name="DG_Frozen_Users" Margin="10" AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False" FrozenColumnCount="1">
+                                                <DataGrid.Columns>
+                                                    <DataGridTemplateColumn Header="Заявка" Width="*">
+                                                        <DataGridTemplateColumn.CellTemplate>
+                                                            <DataTemplate>
+                                                                <StackPanel Orientation="Vertical" Margin="5,2">
+                                                                    <TextBlock Text="{Binding Frozen_Users_NameSet}" FontSize="14" FontWeight="Bold" />
+                                                                    <TextBlock Text="{Binding Frozen_Users_Reason}" FontSize="10" Foreground="Gray" Margin="0,2,0,0" />
+                                                                    <TextBlock Text="{Binding Frozen_Users_Description}" FontSize="10" Foreground="Gray" Margin="0,2,0,0" />
+                                                                </StackPanel>
+                                                            </DataTemplate>
+                                                        </DataGridTemplateColumn.CellTemplate>
+                                                    </DataGridTemplateColumn>
+                                                    <DataGridTemplateColumn Header="Действия" Width="160">
+                                                        <DataGridTemplateColumn.CellTemplate>
+                                                            <DataTemplate>
+                                                                <StackPanel Orientation="Horizontal">
+                                                                    <Button Content="Разморозить" Width="80" Click="Frozen_Users_Unfreeze"/>
+                                                                </StackPanel>
+                                                            </DataTemplate>
+                                                        </DataGridTemplateColumn.CellTemplate>
+                                                    </DataGridTemplateColumn>
+                                                </DataGrid.Columns>
+                                            </DataGrid>
+                                        </Grid>
+                                    </TabItem>
+
+                                    <TabItem Header="Отзывы">
+                                        <Grid>
+                                            <DataGrid x:Name="DG_Frozen_Reviews" Margin="10" AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False" FrozenColumnCount="1">
+                                                <DataGrid.Columns>
+                                                    <DataGridTemplateColumn Header="Заявка" Width="*">
+                                                        <DataGridTemplateColumn.CellTemplate>
+                                                            <DataTemplate>
+                                                                <StackPanel Orientation="Vertical" Margin="5,2">
+                                                                    <TextBlock Text="{Binding Frozen_Reviews_NameSet}" FontSize="14" FontWeight="Bold" />
+                                                                    <TextBlock Text="{Binding Frozen_Reviews_Reason}" FontSize="10" Foreground="Gray" Margin="0,2,0,0" />
+                                                                    <TextBlock Text="{Binding Frozen_Reviews_Description}" FontSize="10" Foreground="Gray" Margin="0,2,0,0" />
+                                                                </StackPanel>
+                                                            </DataTemplate>
+                                                        </DataGridTemplateColumn.CellTemplate>
+                                                    </DataGridTemplateColumn>
+                                                    <DataGridTemplateColumn Header="Действия" Width="160">
+                                                        <DataGridTemplateColumn.CellTemplate>
+                                                            <DataTemplate>
+                                                                <StackPanel Orientation="Horizontal">
+                                                                    <Button Content="Разморозить" Width="80" Click="Frozen_Reviews_Unfreeze"/>
+                                                                </StackPanel>
+                                                            </DataTemplate>
+                                                        </DataGridTemplateColumn.CellTemplate>
+                                                    </DataGridTemplateColumn>
+                                                </DataGrid.Columns>
+                                            </DataGrid>
+                                        </Grid>
+                                    </TabItem>
+                                </TabControl>
+                            </Grid>
+                        </TabItem>
+
+                        <TabItem Header="Заявки на снятие заморозки">
+                            <Grid>
+                                <TabControl>
+                                    <TabItem Header="Книги">
+                                        <Grid>
+                                            <DataGrid x:Name="DG_Unfreeze_Books" Margin="10" AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False" FrozenColumnCount="1">
+                                                <DataGrid.Columns>
+                                                    <DataGridTemplateColumn Header="Заявка" Width="*">
+                                                        <DataGridTemplateColumn.CellTemplate>
+                                                            <DataTemplate>
+                                                                <StackPanel Orientation="Vertical" Margin="5,2">
+                                                                    <TextBlock Text="{Binding Unfreeze_Books_NameSet}" FontSize="14" FontWeight="Bold" />
+                                                                    <TextBlock Text="{Binding Unfreeze_Books_Reason}" FontSize="10" Foreground="Gray" Margin="0,2,0,0" />
+                                                                    <TextBlock Text="{Binding Unfreeze_Books_Description}" FontSize="10" Foreground="Gray" Margin="0,2,0,0" />
+                                                                </StackPanel>
+                                                            </DataTemplate>
+                                                        </DataGridTemplateColumn.CellTemplate>
+                                                    </DataGridTemplateColumn>
+                                                    <DataGridTemplateColumn Header="Действия" Width="160">
+                                                        <DataGridTemplateColumn.CellTemplate>
+                                                            <DataTemplate>
+                                                                <StackPanel Orientation="Horizontal">
+                                                                    <Button Content="Принять" Width="80" Click="Unfreeze_Books_Accept"/>
+                                                                    <Button Content="Отказать" Width="80" Click="Unfreeze_Books_Refuse"/>
+                                                                </StackPanel>
+                                                            </DataTemplate>
+                                                        </DataGridTemplateColumn.CellTemplate>
+                                                    </DataGridTemplateColumn>
+                                                </DataGrid.Columns>
+                                            </DataGrid>
+                                        </Grid>
+                                    </TabItem>
+
+                                    <TabItem Header="Пользователи">
+                                        <Grid>
+                                            <DataGrid x:Name="DG_Unfreeze_Users" Margin="10" AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False" FrozenColumnCount="1">
+                                                <DataGrid.Columns>
+                                                    <DataGridTemplateColumn Header="Заявка" Width="*">
+                                                        <DataGridTemplateColumn.CellTemplate>
+                                                            <DataTemplate>
+                                                                <StackPanel Orientation="Vertical" Margin="5,2">
+                                                                    <TextBlock Text="{Binding Unfreeze_Users_NameSet}" FontSize="14" FontWeight="Bold" />
+                                                                    <TextBlock Text="{Binding Unfreeze_Users_Reason}" FontSize="10" Foreground="Gray" Margin="0,2,0,0" />
+                                                                    <TextBlock Text="{Binding Unfreeze_Users_Description}" FontSize="10" Foreground="Gray" Margin="0,2,0,0" />
+                                                                </StackPanel>
+                                                            </DataTemplate>
+                                                        </DataGridTemplateColumn.CellTemplate>
+                                                    </DataGridTemplateColumn>
+                                                    <DataGridTemplateColumn Header="Действия" Width="160">
+                                                        <DataGridTemplateColumn.CellTemplate>
+                                                            <DataTemplate>
+                                                                <StackPanel Orientation="Horizontal">
+                                                                    <Button Content="Принять" Width="80" Click="Unfreeze_Users_Accept"/>
+                                                                    <Button Content="Отказать" Width="80" Click="Unfreeze_Users_Refuse"/>
+                                                                </StackPanel>
+                                                            </DataTemplate>
+                                                        </DataGridTemplateColumn.CellTemplate>
+                                                    </DataGridTemplateColumn>
+                                                </DataGrid.Columns>
+                                            </DataGrid>
+                                        </Grid>
+                                    </TabItem>
+
+                                    <TabItem Header="Отзывы">
+                                        <Grid>
+                                            <DataGrid x:Name="DG_Unfreeze_Reviews" Margin="10" AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False" FrozenColumnCount="1">
+                                                <DataGrid.Columns>
+                                                    <DataGridTemplateColumn Header="Заявка" Width="*">
+                                                        <DataGridTemplateColumn.CellTemplate>
+                                                            <DataTemplate>
+                                                                <StackPanel Orientation="Vertical" Margin="5,2">
+                                                                    <TextBlock Text="{Binding Unfreeze_Reviews_NameSet}" FontSize="14" FontWeight="Bold" />
+                                                                    <TextBlock Text="{Binding Unfreeze_Reviews_Reason}" FontSize="10" Foreground="Gray" Margin="0,2,0,0" />
+                                                                    <TextBlock Text="{Binding Unfreeze_Reviews_Description}" FontSize="10" Foreground="Gray" Margin="0,2,0,0" />
+                                                                </StackPanel>
+                                                            </DataTemplate>
+                                                        </DataGridTemplateColumn.CellTemplate>
+                                                    </DataGridTemplateColumn>
+                                                    <DataGridTemplateColumn Header="Действия" Width="160">
+                                                        <DataGridTemplateColumn.CellTemplate>
+                                                            <DataTemplate>
+                                                                <StackPanel Orientation="Horizontal">
+                                                                    <Button Content="Принять" Width="80" Click="Unfreeze_Reviews_Accept"/>
+                                                                    <Button Content="Отказать" Width="80" Click="Unfreeze_Reviews_Refuse"/>
+                                                                </StackPanel>
+                                                            </DataTemplate>
+                                                        </DataGridTemplateColumn.CellTemplate>
+                                                    </DataGridTemplateColumn>
+                                                </DataGrid.Columns>
+                                            </DataGrid>
+                                        </Grid>
+                                    </TabItem>
+                                </TabControl>
+                            </Grid>
+                        </TabItem>
+
+                        <TabItem Header="Заявка на автора">
+                            <Grid>
+                                <DataGrid x:Name="DG_RequestRole" Margin="10" AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False" FrozenColumnCount="1">
+                                    <DataGrid.Columns>
+                                        <DataGridTemplateColumn Header="Заявка" Width="*">
+                                            <DataGridTemplateColumn.CellTemplate>
+                                                <DataTemplate>
+                                                    <StackPanel Orientation="Vertical" Margin="5,2">
+                                                        <TextBlock Text="{Binding RequestRole_NameSet}" FontSize="14" FontWeight="Bold" />
+                                                        <TextBlock Text="{Binding RequestRole_Description}" FontSize="10" Foreground="Gray" Margin="0,2,0,0" />
+                                                    </StackPanel>
+                                                </DataTemplate>
+                                            </DataGridTemplateColumn.CellTemplate>
+                                        </DataGridTemplateColumn>
+                                        <DataGridTemplateColumn Header="Действия" Width="160">
+                                            <DataGridTemplateColumn.CellTemplate>
+                                                <DataTemplate>
+                                                    <StackPanel Orientation="Horizontal">
+                                                        <Button Content="Принять" Width="80" Click="RequestRole_Accept"/>
+                                                        <Button Content="Отказать" Width="80" Click="RequestRole_Refuse"/>
+                                                    </StackPanel>
+                                                </DataTemplate>
+                                            </DataGridTemplateColumn.CellTemplate>
+                                        </DataGridTemplateColumn>
+                                    </DataGrid.Columns>
+                                </DataGrid>
+                            </Grid>
+                        </TabItem>
+
+                        <TabItem Header="Пользователи">
+                            <Grid>
+                                <DataGrid x:Name="DG_Users" Margin="10" AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False" FrozenColumnCount="1">
+                                    <DataGrid.Columns>
+                                        <DataGridTextColumn Header="Имя" Binding="{Binding Users_Name}" Width="*"/>
+                                        <DataGridTextColumn Header="Email" Binding="{Binding Users_Email}" Width="*"/>
+                                        <DataGridTextColumn Header="Login" Binding="{Binding Users_Login}" Width="*"/>
+                                        <DataGridTextColumn Header="Пароль" Binding="{Binding Users_Password}" Width="*"/>
+                                        <DataGridTextColumn Header="Роль" Binding="{Binding Users_Role}" Width="*"/>
+                                        <DataGridTemplateColumn Header="Действия" Width="40">
+                                            <DataGridTemplateColumn.CellTemplate>
+                                                <DataTemplate>
+                                                    <StackPanel Orientation="Horizontal">
+                                                        <Button Width="40" Click="Users_Settings">
+                                                            <Image Source="/Icons/settings.png"/>
+                                                        </Button>
+                                                    </StackPanel>
+                                                </DataTemplate>
+                                            </DataGridTemplateColumn.CellTemplate>
+                                        </DataGridTemplateColumn>
+                                    </DataGrid.Columns>
+                                </DataGrid>
+                            </Grid>
+                        </TabItem>
+                    </TabControl>
+                </Grid>
+            </TabItem>
+
+            <TabItem x:Name="Part_Author">
+                <!-- Автор книг -->
+                <TabItem.Header>
+                    <StackPanel Orientation="Horizontal">
+                        <Image Source="/Icons/ink-pen.png" Width="32" Height="32" Margin="0,0,5,0"/>
+                    </StackPanel>
+                </TabItem.Header>
+                <Grid Background="#FFE5E5E5">
+                    <TabControl>
+                        <TabItem Header="Опубликованные книги">
+                            <Grid>
+                                <Button x:Name="AddBook_Button" Content="Добавить книгу" HorizontalAlignment="Left" Margin="10,10,0,0" VerticalAlignment="Top" Width="120" Click="AddBook_Button_Click"/>
+                                <DataGrid x:Name="DataGrid_AuthorBooks" 
+                                          Margin="10,35,10,10" 
+                                          AutoGenerateColumns="False" 
+                                          IsReadOnly="True" 
+                                          CanUserAddRows="False" 
+                                          FrozenColumnCount="1">
+                                    <DataGrid.Columns>
+                                        <DataGridTextColumn Header="Название" Binding="{Binding name}" Width="*"/>
+                                        <DataGridTemplateColumn Header="Действие" Width="120">
+                                            <DataGridTemplateColumn.CellTemplate>
+                                                <DataTemplate>
+                                                    <Button Content="Редактировать" Click="EditBook"/>
+                                                </DataTemplate>
+                                            </DataGridTemplateColumn.CellTemplate>
+                                        </DataGridTemplateColumn>
+                                    </DataGrid.Columns>
+                                </DataGrid>
+                            </Grid>
+                        </TabItem>
+                        <TabItem Header="Замороженные книги">
+                            <Grid>
+                                <DataGrid x:Name="DataGrid_FrozenBooks" 
+                                          Margin="10"
+                                          AutoGenerateColumns="False" 
+                                          IsReadOnly="True" 
+                                          CanUserAddRows="False" 
+                                          FrozenColumnCount="1">
+                                    <DataGrid.Columns>
+                                        <DataGridTextColumn Header="Название" Binding="{Binding name}" Width="*"/>
+                                        <DataGridTemplateColumn Header="Действие" Width="120">
+                                            <DataGridTemplateColumn.CellTemplate>
+                                                <DataTemplate>
+                                                    <Button Content="Оспорить" Click="SendRequestUnfreezeBook"/>
+                                                </DataTemplate>
+                                            </DataGridTemplateColumn.CellTemplate>
+                                        </DataGridTemplateColumn>
+                                    </DataGrid.Columns>
+                                </DataGrid>
+                            </Grid>
+                        </TabItem>
+                    </TabControl>
+                </Grid>
+            </TabItem>
+
+            <TabItem>
+                <!-- Предупреждение о заморозке -->
+                <TabItem.Header>
+                    <StackPanel Orientation="Horizontal">
+                        <Image Source="/Icons/warning.png" Width="32" Height="32" Margin="0,0,5,0"/>
+                    </StackPanel>
+                </TabItem.Header>
+                <Grid Background="#FFE5E5E5">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="50"/>
+                    </Grid.RowDefinitions>
+                    <Label ContentStringFormat="Статус заморозки аккаунта: {0}" 
+                           Content="{Binding FrozenStatus}" 
+                           FontSize="40"
+                           HorizontalContentAlignment="Center"
+                           Grid.Row="0"/>
+                    <Label ContentStringFormat="Причина: {0}" 
+                           Content="{Binding Reason}" 
+                           FontSize="40"
+                           HorizontalContentAlignment="Center"
+                           Grid.Row="1"/>
+                    <Button x:Name="DisputeAccount_Button" 
+                            Content="Оспорить заморозку" 
+                            FontSize="20"
+                            Grid.Row="2" 
+                            Click="DisputeAccount_Button_Click"/>
+                </Grid>
+            </TabItem>
+
+            <TabItem>
+                <!-- Профиль -->
+                <TabItem.Header>
+                    <StackPanel Orientation="Horizontal">
+                        <Image Source="/Icons/user.png" Width="32" Height="32" Margin="0,0,5,0"/>
+                    </StackPanel>
+                </TabItem.Header>
+                <Grid Background="#FFE5E5E5">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="240"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="40"/>
+                        <RowDefinition Height="40"/>
+                        <RowDefinition Height="40"/>
+                        <RowDefinition Height="40"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="80"/>
+                    </Grid.RowDefinitions>
+
+                    <Label Content="{Binding Account_Name}" 
+                           ContentStringFormat="Имя: {0}" 
+                           Grid.Column="0" Grid.Row="0" Margin="5"/>
+                    <Label Content="{Binding Account_Email}" 
+                           ContentStringFormat="Email: {0}" 
+                           Grid.Column="0" Grid.Row="1" Margin="5"/>
+                    <Label Content="{Binding Account_Login}" 
+                           ContentStringFormat="Login: {0}" 
+                           Grid.Column="0" Grid.Row="2" Margin="5"/>
+                    <Label Content="{Binding Account_Role}" 
+                           ContentStringFormat="Роль: {0}"
+                           Grid.Column="0" Grid.Row="3" Margin="5"/>
+                    <Button x:Name="ApplyingWriter_Button" Grid.Column="0" Grid.Row="5" Margin="5"
+                            Content="Подача заявки на роль Автора" 
+                            FontSize="14"
+                            Click="ApplyingWriter_Button_Click"/>
+                    <DataGrid x:Name="DataGrid_AllReviewByUser" 
+                              Grid.Column="1" 
+                              Grid.Row="0" 
+                              Grid.RowSpan="6"
+                              Margin="5"
+                              AutoGenerateColumns="False" 
+                              IsReadOnly="True" 
+                              CanUserAddRows="False" 
+                              FrozenColumnCount="1">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Название книги" Binding="{Binding BookName}" Width="240"/>
+                            <DataGridTextColumn Header="Оценка" Binding="{Binding Rating}" Width="60"/>
+                            <DataGridTextColumn Header="Коментарий" Binding="{Binding Description}" Width="*"/>
+                            <DataGridTextColumn Header="Дата" Binding="{Binding Date}" Width="180"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Grid>
+            </TabItem>
+        </TabControl>
+    </Grid>
+</Page>
